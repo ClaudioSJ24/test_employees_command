@@ -12,7 +12,7 @@ public final class Mappers {
                 employeeEntity.getMiddleName(),
                 employeeEntity.getPaternalSurname(),
                 employeeEntity.getMaternalSurname(),
-               // employeeEntity.getAge(),
+                employeeEntity.getAge(),
                 employeeEntity.getGender(),
                 employeeEntity.getDateOfBirth(),
                 employeeEntity.getJobTitle(),

@@ -3,7 +3,12 @@ package com.invex.employees_command.models.entities;
 import com.invex.employees_command.models.enums.Gender;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Period;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 
 @Entity
 @Table(name = "employees")
@@ -19,7 +24,7 @@ public class EmployeeEntity {
     private String paternalSurname;
     @Column(name = "maternal_surname", nullable = false, length = 50)
     private String maternalSurname;  // optional
-    //private int age;
+    private int age;
     @Enumerated(EnumType.STRING)
     private Gender gender;
     @Column(name = "date_of_birth", nullable = false)
@@ -48,6 +53,7 @@ public class EmployeeEntity {
         this.middleName = middleName;
         this.paternalSurname = paternalSurname;
         this.maternalSurname = maternalSurname;
+        this.age = calculateAge(dateOfBirth);
         this.gender = gender;
         this.dateOfBirth = dateOfBirth;
         this.jobTitle = jobTitle;
@@ -104,13 +110,13 @@ public class EmployeeEntity {
         this.maternalSurname = maternalSurname;
     }
 
-//    public int getAge() {
-//        return age;
-//    }
-//
-//    public void setAge(int age) {
-//        this.age = age;
-//    }
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
 
     public Gender getGender() {
         return gender;
@@ -158,6 +164,20 @@ public class EmployeeEntity {
 
     public void setUpdated(LocalDateTime updated) {
         this.updated = updated;
+    }
+
+    public int calculateAge(String dateOfBirth) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
+        LocalDate birthDate = LocalDate.parse(dateOfBirth, formatter);
+        LocalDate today = LocalDate.now(ZoneId.of("America/Mexico_City"));
+
+        if (birthDate.isAfter(today)) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser futura");
+        }
+
+        this.age = Period.between(birthDate, today).getYears();
+        return this.age;
     }
 
     @Override
