@@ -19,7 +19,7 @@ public class EmployeeEntity {
     private String paternalSurname;
     @Column(name = "maternal_surname", nullable = false, length = 50)
     private String maternalSurname;  // optional
-    private int age;
+    //private int age;
     @Enumerated(EnumType.STRING)
     private Gender gender;
     @Column(name = "date_of_birth", nullable = false)
@@ -104,13 +104,13 @@ public class EmployeeEntity {
         this.maternalSurname = maternalSurname;
     }
 
-    public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
+//    public int getAge() {
+//        return age;
+//    }
+//
+//    public void setAge(int age) {
+//        this.age = age;
+//    }
 
     public Gender getGender() {
         return gender;

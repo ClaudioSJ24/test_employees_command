@@ -14,7 +14,7 @@ public final class Mappers {
                 employeeEntity.getMaternalSurname(),
                // employeeEntity.getAge(),
                 employeeEntity.getGender(),
-                employeeEntity.getJobTitle(),
+                employeeEntity.getDateOfBirth(),
                 employeeEntity.getJobTitle(),
                 employeeEntity.getActive()
         );
