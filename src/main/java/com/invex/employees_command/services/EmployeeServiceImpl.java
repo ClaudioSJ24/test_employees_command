@@ -23,7 +23,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     @Transactional
     public EmployeeDto create(EmployeeDto employeeDto) {
-        //return Mappers.toEmployeeDto(this.employeeRepository.saveAll()); Insertar muchos objetos
+
         return Mappers.toEmployeeDto(this.employeeRepository.save(Mappers.toEmployeeEntity(employeeDto)));
 
     }
@@ -48,7 +48,6 @@ public class EmployeeServiceImpl implements EmployeeService {
             employeeEntity.setMiddleName(employeeDto.middleName());
             employeeEntity.setPaternalSurname(employeeDto.paternalSurname());
             employeeEntity.setMaternalSurname(employeeDto.maternalSurname());
-            employeeEntity.setAge(employeeDto.age());
             employeeEntity.setGender(employeeDto.gender());
             employeeEntity.setDateOfBirth(employeeDto.dateOfBirth());
             employeeEntity.setJobTitle(employeeDto.jobTitle());
