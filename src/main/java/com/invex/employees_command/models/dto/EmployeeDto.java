@@ -8,7 +8,7 @@ public record EmployeeDto(
         String middleName,       // optional
         String paternalSurname,
         String maternalSurname,  // optional
-        //Integer age,
+        Integer age,
         Gender gender,
         String dateOfBirth,      // dd-MM-yyyy
         String jobTitle,
